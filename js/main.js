@@ -97,6 +97,55 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // === Vídeo de Apresentação (Play overlay + GA4 Tracking) ===
+    const videoWrapper = document.getElementById('videoWrapper');
+    const videoPlayer = document.getElementById('videoApresentacao');
+    const videoPlayBtn = document.getElementById('videoPlayBtn');
+    let videoTracked = false;
+
+    if (videoWrapper && videoPlayer && videoPlayBtn) {
+        const VIDEO_MAX_TIME = 28;
+
+        videoPlayBtn.addEventListener('click', () => {
+            if (videoPlayer.currentTime >= VIDEO_MAX_TIME) {
+                videoPlayer.currentTime = 0;
+            }
+            videoPlayer.play();
+        });
+
+        videoPlayer.addEventListener('timeupdate', () => {
+            if (videoPlayer.currentTime >= VIDEO_MAX_TIME) {
+                videoPlayer.pause();
+                videoPlayer.currentTime = 0;
+                videoWrapper.classList.remove('is-playing');
+            }
+        });
+
+        videoPlayer.addEventListener('play', () => {
+            if (videoPlayer.currentTime >= VIDEO_MAX_TIME) {
+                videoPlayer.currentTime = 0;
+            }
+            videoWrapper.classList.add('is-playing');
+            if (!videoTracked && typeof gtag === 'function') {
+                videoTracked = true;
+                gtag('event', 'play_video_apresentacao', {
+                    'event_category': 'engajamento',
+                    'event_label': 'video_apresentacao_celina'
+                });
+            }
+        });
+
+        videoPlayer.addEventListener('pause', () => {
+            if (videoPlayer.currentTime === 0 || videoPlayer.ended) {
+                videoWrapper.classList.remove('is-playing');
+            }
+        });
+
+        videoPlayer.addEventListener('ended', () => {
+            videoWrapper.classList.remove('is-playing');
+        });
+    }
+
     // === WhatsApp Conversion Tracking (GA4 -> Google Ads Import) ===
     document.querySelectorAll('a[href*="wa.me"]').forEach(button => {
         button.addEventListener('click', () => {
