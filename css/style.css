@@ -159,6 +159,7 @@ body {
 .hero {
     position: relative;
     min-height: 100vh;
+    padding: 104px 0 84px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -222,14 +223,28 @@ body {
     letter-spacing: -0.03em;
 }
 
+.hero-title-sub {
+    display: block;
+    font-size: clamp(1.35rem, 3vw, 2.1rem);
+    font-weight: 600;
+    color: var(--accent-hover);
+    margin-top: 10px;
+    letter-spacing: 0.01em;
+}
+
 .hero-description {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     color: var(--text-secondary);
     line-height: 1.8;
-    margin-bottom: 40px;
-    max-width: 520px;
+    margin-bottom: 28px;
+    max-width: 580px;
     margin-left: auto;
     margin-right: auto;
+}
+
+.hero-description strong {
+    color: var(--text-primary);
+    font-weight: 600;
 }
 
 .hero-buttons {
@@ -237,6 +252,30 @@ body {
     gap: 16px;
     justify-content: center;
     flex-wrap: wrap;
+}
+
+.hero-highlights {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    list-style: none;
+    margin-top: 28px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.hero-highlights li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hero-highlights li::before {
+    content: '✓';
+    color: var(--accent-hover);
+    font-weight: 700;
 }
 
 /* Scroll indicator */
@@ -416,9 +455,201 @@ body {
     font-weight: 500;
 }
 
-/* ===== PORTFOLIO ===== */
-.portfolio {
+/* ===== COMO FUNCIONA / PORTFOLIO ===== */
+.portfolio,
+.como-funciona {
     background: var(--bg-secondary);
+}
+
+.acompanhamento-box {
+    background: var(--bg-white);
+    border-radius: var(--radius);
+    padding: 40px 36px;
+    margin-top: 32px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow-sm);
+}
+
+.acompanhamento-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.acompanhamento-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.acompanhamento-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 32px;
+    list-style: none;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.acompanhamento-list li {
+    position: relative;
+    padding-left: 28px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.acompanhamento-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ===== CONTEUDOS ===== */
+.conteudos {
+    background: var(--bg-white);
+}
+
+.conteudos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    list-style: none;
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.conteudo-chip {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-size: 0.94rem;
+    font-weight: 500;
+    border: 1px solid rgba(196, 155, 102, 0.28);
+    transition: var(--transition);
+}
+
+.conteudo-chip:hover {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.conteudo-chip span {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.conteudos-extra {
+    max-width: 720px;
+    margin: 36px auto 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.conteudos-extra strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.depoimentos-google-link {
+    text-align: center;
+    margin-top: 28px;
+}
+
+.depoimentos-google-link a {
+    color: var(--accent-hover);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(166, 124, 74, 0.35);
+    padding-bottom: 2px;
+    transition: var(--transition);
+}
+
+.depoimentos-google-link a:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+}
+
+/* ===== FAQ ===== */
+.faq {
+    background: var(--bg-secondary);
+}
+
+.faq-list {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.faq-item {
+    background: var(--bg-white);
+    border-radius: var(--radius);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.faq-item[open] {
+    border-color: rgba(196, 155, 102, 0.45);
+}
+
+.faq-question {
+    list-style: none;
+    cursor: pointer;
+    padding: 20px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question:focus {
+    outline: none;
+}
+
+.faq-question:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    border-radius: var(--radius);
+}
+
+.faq-question::after {
+    content: '+';
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.faq-item[open] .faq-question::after {
+    content: '−';
+}
+
+.faq-answer {
+    padding: 0 24px 20px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.75;
 }
 
 .portfolio-grid {
@@ -821,7 +1052,7 @@ body {
     }
 
     .nav-menu.active {
-        max-height: 320px;
+        max-height: 460px;
         opacity: 1;
         visibility: visible;
         padding: 16px 20px 24px;
@@ -972,6 +1203,31 @@ body {
     .portfolio-card {
         padding: 28px 24px;
         border-radius: 10px;
+    }
+
+    .acompanhamento-box {
+        padding: 28px 20px;
+        margin-top: 20px;
+    }
+
+    .acompanhamento-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .conteudo-chip {
+        padding: 10px 16px;
+        font-size: 0.88rem;
+    }
+
+    .faq-question {
+        padding: 16px 18px;
+        font-size: 0.95rem;
+    }
+
+    .faq-answer {
+        padding: 0 18px 16px;
+        font-size: 0.9rem;
     }
 
     .card-title {

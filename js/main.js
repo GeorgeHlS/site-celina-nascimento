@@ -97,13 +97,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // === WhatsApp Conversion Tracking ===
+    // === WhatsApp Conversion Tracking (GA4 -> Google Ads Import) ===
     document.querySelectorAll('a[href*="wa.me"]').forEach(button => {
         button.addEventListener('click', () => {
+            const location = button.getAttribute('data-cta-location') || 'botao_whatsapp';
             if (typeof gtag === 'function') {
                 gtag('event', 'click_whatsapp', {
                     'event_category': 'contato',
-                    'event_label': 'botao_whatsapp',
+                    'event_label': location,
+                    'cta_location': location,
                     'value': 1
                 });
             }
