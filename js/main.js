@@ -104,27 +104,11 @@ document.addEventListener('DOMContentLoaded', () => {
     let videoTracked = false;
 
     if (videoWrapper && videoPlayer && videoPlayBtn) {
-        const VIDEO_MAX_TIME = 28;
-
         videoPlayBtn.addEventListener('click', () => {
-            if (videoPlayer.currentTime >= VIDEO_MAX_TIME) {
-                videoPlayer.currentTime = 0;
-            }
             videoPlayer.play();
         });
 
-        videoPlayer.addEventListener('timeupdate', () => {
-            if (videoPlayer.currentTime >= VIDEO_MAX_TIME) {
-                videoPlayer.pause();
-                videoPlayer.currentTime = 0;
-                videoWrapper.classList.remove('is-playing');
-            }
-        });
-
         videoPlayer.addEventListener('play', () => {
-            if (videoPlayer.currentTime >= VIDEO_MAX_TIME) {
-                videoPlayer.currentTime = 0;
-            }
             videoWrapper.classList.add('is-playing');
             if (!videoTracked && typeof gtag === 'function') {
                 videoTracked = true;
